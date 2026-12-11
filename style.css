@@ -1,0 +1,1619 @@
+/* ==========================================================================
+   PORTFOLIO: MAIN STYLESHEET (style.css)
+   Mr T.B Nyazimba · front-end developer portfolio
+
+   Used by:  index.html (Home) · about.html · services.html ·
+             projects.html · contact.html
+
+   Order in this file:
+     1. Reset and colour palette   2. Base (html / body)
+     3. Global elements            4. Navigation
+     5. Home       6. About        7. Services
+     8. Projects   9. Contact
+
+   Note: this file has no media queries yet, so layouts do not adapt to
+   small screens.
+   ========================================================================== */
+
+/* Global reset: no default margins or padding; padding and borders count inside element sizes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   COLOUR PALETTE: near-black surfaces with a purple accent
+   Edit the values here and the whole site updates.
+   Variables marked "unused" are defined but not referenced yet.
+   ========================================================================== */
+
+:root {
+  /* Main backgrounds */
+  --main-bg: linear-gradient(120deg, #080d12 0%, #1e272e 40%, #111b24 75%, #0b1117 100%);
+  --section-bg: #151e25;
+  --card-bg: #202d36;
+
+  /* Deep backgrounds */
+  --deep-black: #080d12;
+  --nav-bg: rgba(8, 13, 18, 0.92);
+  /* Footer colours */
+  --footer-bg: rgba(8, 13, 18, 0.96);
+  --dark-section-bg: #0b1117;
+  --input-bg: #151e25;
+
+  /* Buttons */
+  --btn-bg: #0877d1;
+  --btn-hover-bg: #168fff;
+  --secondary-btn-bg: #26343e;
+  --secondary-btn-hover-bg: #344650;
+
+  /* Navigation */
+  --nav-text: #f5f6f4;
+  --nav-hover: #00cec9;
+  /* Active nav link colour */
+  --nav-active: #0877d1;
+
+  /* Footer */
+  --footer-text: #aab7c0;
+  --footer-hover: #00cec9;
+
+  /* Links */
+  --link-color: #0756b8;
+  --link-hover: #0878f9;
+  --link-active: #043b82;
+
+  /* Logo */
+  --logo-color: #0877d1;
+  --logo-hover: #00cec9;
+
+  /* Text */
+  --text-primary: #f5f6f4;
+  --text-secondary: #c0cbd2;
+  --text-muted: #84939d;
+  --error-message-color: #ff6b81;
+
+  /* Soft emerald green for Quality Assured stickers and opportunity badges */
+  --soft-quality-green: #75b798;
+  /* Deep emerald text for quality badges */
+  --quality-text: #153b2c;
+
+  /* Borders */
+  --border-color: #34434e;
+  /* Deep neon blue and cyan gradient for borders */
+  --border-bg: linear-gradient(
+    120deg,
+    #0877d1 0%,
+    #00cec9 25%,
+    #26343e 50%,
+    #0877d1 75%,
+    #00cec9 100%
+  );
+
+  /* FONT FAMILIES */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-button: "Manrope", sans-serif;
+  --font-signature: "Caveat", cursive;
+
+  /* FONT WEIGHTS */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+}
+
+/* Root: 62.5% font size makes 1rem = 10px; smooth anchor scrolling stops below the fixed nav */
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+  scroll-padding: 10rem;
+}
+
+/* Page base: dark gradient background fixed in place, light text */
+body {
+  font-size: 2rem;
+  background: var(--main-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  /* line-height: 1.7; */
+}
+
+/* ==========================================================================
+   GLOBAL ELEMENTS (all pages)
+   Buttons · call-to-action band · bullet-list panels
+   ========================================================================== */
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  /* line-height: 1.2; */
+}
+
+/* Primary button: purple, shrinks and rounds on hover or focus */
+button {
+  padding: 0.6rem 2rem;
+  border: none;
+  border-radius: 5px;
+  background: var(--btn-bg);
+  transition: all 0.5s ease;
+  cursor: pointer;
+  text-transform: capitalize;
+  font-size: 2rem;
+  color: var(--text-primary);
+  font-family: var(--font-button);
+  font-weight: var(--weight-bold);
+
+  &:hover,
+  &:focus {
+    transform: scale(94%);
+    background: var(--btn-hover-bg);
+    border-radius: 10px;
+  }
+}
+
+/* Secondary button: dark fill with a thin border, add the class to any button */
+.secondary-btn {
+  background: var(--secondary-btn-bg);
+  border: 1px solid var(--border-color);
+
+  &:hover,
+  &:focus {
+    background: var(--secondary-btn-hover-bg);
+    border-radius: 20px;
+  }
+}
+
+/* Call-to-action band at the bottom of Home, About, Services and Projects */
+.CTA-section {
+  margin: 6rem 2rem;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  background: var(--section-bg);
+  border-radius: 20px;
+  border: 3px solid var(--border-color);
+  position: relative;
+  z-index: 1;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: 4rem;
+    color: var(--text-muted);
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+
+  /* Button row */
+  .buttons {
+    display: flex;
+    gap: 4rem;
+    margin-top: 1rem;
+  }
+
+  &::before {
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(images/Mr\ T.B\ Nyazimba\ hero\ image.png);
+    background-size: cover;
+    background-position: top right;
+    position: absolute;
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0.4;
+  }
+}
+
+/* Bullet-list panels: What Drives Me + Personal Approach (About) and My Approach (Home) */
+.what-drives-me,
+.personal-approach,
+.my-approach {
+  margin: 4rem 0;
+  padding: 2rem 4rem;
+  background: var(--section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  h3 {
+    font-size: 4rem;
+  }
+
+  /* Bullet list on a card; slides left on hover */
+  ul {
+    list-style: square;
+    padding: 2rem 4rem;
+    margin: 2rem 0;
+    border-radius: 20px;
+    background: var(--card-bg);
+    transition: all 0.5s ease;
+
+    &:hover {
+      transform: translateX(-20px);
+    }
+  }
+}
+
+section,
+header {
+  animation: sections 2s ease-out forwards;
+}
+
+@keyframes sections {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===============================================================
+    NAVIGATION  
+   ===============================================================*/
+/* Header: pinned to the top of the screen above all content */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  /* Nav bar: translucent black with a bottom border */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--nav-bg);
+    padding: 1rem 2rem;
+    border-bottom: 3px solid var(--border-color);
+    backdrop-filter: blur(5px);
+
+    /* Name / logo link (purple, uppercase) */
+    .logo {
+      a {
+        color: var(--logo-color);
+        transition: all 0.5s ease;
+        cursor: pointer;
+        text-decoration: none;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        font-family: var(--font-heading);
+        font-weight: var(--weight-bold);
+
+        img {
+          width: 100%;
+          max-width: 50px;
+        }
+
+        &:hover {
+          color: var(--logo-hover);
+        }
+      }
+    }
+
+    /* Wrapper for the nav links and the Let's Talk button */
+    .menu-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    /* Nav links */
+    ul {
+      display: flex;
+      gap: 4rem;
+      list-style: none;
+
+      li,
+      a {
+        text-decoration: none;
+        color: var(--nav-text);
+        transition: all 0.5s ease;
+
+        &:hover {
+          transform: scale(96%);
+          color: var(--nav-hover);
+        }
+      }
+    }
+
+    /* Smaller Let's Talk button in the nav */
+    button {
+      font-size: 1.5rem;
+    }
+
+    /* Hamburger icon: hidden, and no media query shows it yet */
+    .toggle-menu {
+      display: none;
+      cursor: pointer;
+    }
+  }
+}
+
+body.active header nav .menu-toggle {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   HOME PAGE (index.html)
+   Order: hero · introduction · selected work · technologies ·
+          what I do · my approach · journey · call to action
+   ========================================================================== */
+/* Home + About: full-screen hero with photo and dark overlay */
+.homepage-hero,
+.about-hero {
+  margin-top: 7rem;
+  padding: 2rem;
+  height: 91vh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h1,
+  h2 {
+    max-width: 900px;
+    animation: slide-in 2s ease-out forwards;
+  }
+
+  /* Hero title */
+  h1 {
+    font-size: 6rem;
+    text-transform: uppercase;
+  }
+
+  /* Hero subtitle (used on About) */
+  h2 {
+    font-size: 6rem;
+    text-transform: capitalize;
+  }
+
+  /* Hero paragraph */
+  p {
+    margin: 2rem 0;
+    max-width: 850px;
+    animation: slide-in 2s ease-out forwards;
+  }
+
+  /* Green "Based in South Africa" badge, pinned bottom-right of the Home hero */
+  #additional-text {
+    position: absolute;
+    bottom: 0;
+    right: 2rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    background: var(--soft-quality-green);
+    color: var(--quality-text);
+    animation: slide-in 1s ease-out forwards;
+  }
+
+  /* Hero buttons */
+  .buttons {
+    display: flex;
+    gap: 4rem;
+    animation: slide-in 1s ease-out forwards;
+  }
+
+  /* Dark overlay behind the hero text */
+  &::before {
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(images/Mr\ T.B\ Nyazimba\ hero\ image.png);
+    background-size: cover;
+    background-position: top;
+    position: absolute;
+    z-index: -1;
+    opacity: 1;
+    animation: fade-in 5s ease-out forwards;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Home: A Little About Me (text card + portrait) */
+.introduction {
+  margin: 4rem 2rem;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* 2-column card: text on the left, portrait on the right */
+  .introduction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 3px solid var(--border-color);
+    gap: 2rem;
+    margin: 2rem 0;
+
+    /* Portrait frame with an animated gradient border */
+    .box {
+      height: 50.5vh;
+      width: 100%;
+      padding: 0.2rem;
+      background: linear-gradient(120deg, #9670c9 0%, #526779 33%, #263746 66%, #b18be8 100%);
+      background-size: 300%;
+      animation: move 5s linear infinite;
+      border-radius: 20px;
+
+      /* Portrait photo */
+      .img {
+        background-image: url(images/Mr\ Nyazimba\ portrait\ image.png);
+        background-position: center;
+        background-size: cover;
+        height: 50vh;
+        border-radius: 20px;
+        position: relative;
+
+        p {
+          position: absolute;
+          right: 1rem;
+          bottom: 1rem;
+          background: var(--soft-quality-green);
+          color: var(--quality-text);
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          font-size: 1.5rem;
+          font-weight: 900;
+        }
+      }
+    }
+
+    /* Intro text column */
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+
+      h3 {
+        font-size: 4rem;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+
+    /* Right-align the More About Me button */
+    .card button {
+      display: block;
+      margin-left: auto;
+    }
+  }
+}
+
+/* Home: Selected Work (project cards) */
+.featured-projects {
+  margin: 4rem 0;
+  padding: 2rem;
+  background: var(--section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+    margin: 2rem 0;
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  /* 2-column grid of project cards */
+  .featured-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+
+    /* Project card */
+    .cards {
+      border: 1px solid var(--border-color);
+      padding: rem;
+      border-radius: 20px;
+      background: var(--card-bg);
+
+      /* Project screenshot area */
+      .img {
+        background-position: center;
+        background-size: cover;
+        height: 50vh;
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+      }
+
+      /* Screenshot for each project, one class per project */
+      .ironforge {
+        background-image: url(images/ironforgefitness\ image.png);
+      }
+
+      .mafia-apparel {
+        background-image: url(images/bluntmafiaapparel\ image.png);
+      }
+
+      .age-calculator {
+        background-image: url(images/agecalculator\ image.png);
+      }
+
+      .blunt-cafe {
+        background-image: url(images/bluntcafe\ image.png);
+      }
+
+      /* Card text: title, description, tags, button */
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin: 2rem;
+
+        /* Technology tags (HTML, CSS, JavaScript...) */
+        div {
+          display: flex;
+          gap: 2rem;
+
+          p {
+            background: var(--card-bg);
+            padding: 0.6rem 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            text-transform: capitalize;
+            transition: all 0.5s ease;
+
+            &:hover {
+              transform: scale(96%);
+            }
+          }
+        }
+      }
+
+      /* Right-align the View Project button */
+      .content button {
+        display: block;
+        margin-left: auto;
+      }
+    }
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* View All Projects button: wide, animated gradient */
+  .featured-projects a,
+  .secondary-btn {
+    display: block;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: linear-gradient(120deg, #9670c9 0%, #526779 33%, #263746 66%, #b18be8 100%);
+    background-size: 300%;
+    position: relative;
+    animation: move 20s linear infinite;
+    padding: 0.6rem 8rem;
+  }
+}
+
+/* Home: Technologies I Use (table) */
+.toolkit {
+  margin: 4rem 2rem;
+  background: var(--section-bg);
+  padding: 2rem;
+  border: 3px double var(--border-color);
+  box-shadow: 0px 0px 10px 1px var(--btn-bg);
+  border-radius: 20px;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  table {
+    padding: 2rem;
+    width: 100%;
+
+    th,
+    td {
+      padding: 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 100;
+      text-align: left;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* Learn More About Me button */
+.toolkit button {
+  display: block;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* Home: Turning Your Ideas Into Websites (service preview cards) */
+.what-i-do {
+  margin: 4rem 0;
+  padding: 2rem;
+  background: var(--section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* 2-column grid of service cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+
+    /* Service card */
+    .cards {
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      border-radius: 10px;
+      transition: all 0.5s ease;
+
+      &:hover {
+        transform: scale(98%);
+      }
+    }
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* Explore My Services button */
+.what-i-do button {
+  display: block;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* ===============================================================
+    ABOUT PAGE  
+   ===============================================================*/
+/* About: the hero is shared with Home above; only the title is larger here */
+.about-hero {
+  h1 {
+    font-size: 8rem;
+  }
+}
+
+/* About: A Little About Me + Where I'm Heading */
+.personal-introduction,
+.my-goals {
+  margin: 4rem 2rem;
+  background: var(--section-bg);
+  border-radius: 20px;
+  padding: 2rem;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 1rem 0;
+  }
+
+  header {
+    position: inherit;
+  }
+
+  section {
+    margin: 4rem 0;
+  }
+}
+
+#PersonaelIntro {
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(images/Mr\ T.B\ Nyazimba\ hero\ image.png);
+    background-size: cover;
+    background-position: top right;
+    position: absolute;
+    z-index: -1;
+    opacity: 0.1;
+  }
+}
+
+/* About: How It All Started (journey cards) */
+.development-journey {
+  margin: 4rem 0;
+  padding: 2rem;
+  background: var(--dark-section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* Journey step card; slides left on hover */
+  .cards {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    margin: 2rem 0 2rem 2rem;
+    transition: all 0.5s ease;
+
+    &:hover {
+      transform: translateX(-20px);
+    }
+  }
+}
+
+/* About: My Technical Toolkit */
+.skills-technologies,
+.about-why {
+  margin: 4rem 2rem;
+  padding: 2rem;
+  border-radius: 20px;
+  background: var(--section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* Animated gradient frame around the toolkit cards */
+  .wrapper {
+    background: linear-gradient(120deg, #9670c9 0%, #526779 33%, #263746 66%, #b18be8 100%);
+    background-size: 300%;
+    position: relative;
+    animation: move 30s linear infinite;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    margin: 2rem 0;
+    z-index: 1;
+
+    /* Toolkit group */
+    .cards {
+      margin: 2rem 0;
+
+      /* Skill pills (HTML, CSS, Git...) */
+      div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 2rem;
+
+        p {
+          background: var(--card-bg);
+          padding: 0.6rem 2rem;
+          border-radius: 20px;
+          border: 1px solid var(--border-color);
+          text-transform: capitalize;
+          transition: all 0.5s ease;
+
+          &:hover {
+            transform: scale(96%);
+          }
+        }
+      }
+    }
+
+    /* Dark overlay inside the frame so text stays readable */
+    &::before {
+      content: "";
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      position: absolute;
+      border-radius: 20px;
+      z-index: -1;
+    }
+
+    .why-quote {
+      font-size: 4rem;
+      margin: 1rem 0;
+      color: var(--logo-color);
+    }
+  }
+}
+
+/* ===============================================================
+    SERVICES PAGE  
+   ===============================================================*/
+/* Hero Section */
+.services-hero {
+  #h1 {
+    font-size: 6rem;
+  }
+}
+
+/* Services: How I Can Help You (alternating photo + text cards) */
+.main-services {
+  margin: 4rem 0;
+  padding: 2rem;
+  background: var(--section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* Service card: photo and text side by side */
+  .cards {
+    display: flex;
+    gap: 4rem;
+    padding: 2rem;
+    margin: 2rem 0;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 3px solid var(--border-color);
+    position: relative;
+
+    h3 {
+      font-size: 4rem;
+    }
+
+    /* Photo frame with an animated gradient border */
+    .box {
+      height: 51vh;
+      width: 50%;
+      padding: 0.4rem;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #9670c9 0%, #526779 33%, #263746 66%, #b18be8 100%);
+      background-size: 300%;
+      animation: move 5s linear infinite;
+
+      /* Service photo */
+      .img {
+        background-position: center;
+        background-size: cover;
+        height: 50vh;
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .web-development {
+        background-image: url(images/web-development.webp);
+      }
+
+      .e-commerce-web {
+        background-image: url(images/e-commerce-web.webp);
+      }
+
+      .web-redesign {
+        background-image: url(images/Neon\ Pixel\ Warp\ Burst.png);
+      }
+
+      .responsive-web {
+        background-image: url(images/responsive-web.webp);
+      }
+    }
+
+    /* Service title, description and list */
+    .text-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      ul {
+        padding-left: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 3px dotted var(--border-color);
+        list-style: square;
+        margin-bottom: 2rem;
+      }
+    }
+
+    /* Green Quality Assured badge, bottom-right */
+    .sticker {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      background: var(--soft-quality-green);
+      color: var(--quality-text);
+    }
+  }
+
+  /* Flipped card: photo on the right */
+  .cards-flip {
+    flex-direction: row-reverse;
+
+    /* Quality Assured badge for flipped cards, bottom-left */
+    .sticker2 {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      background: var(--soft-quality-green);
+      color: var(--quality-text);
+    }
+  }
+}
+
+/* ==========================================================================
+   GRADIENT PANELS
+   .technology-tools (Services) · .my-development-journey (Home) ·
+   .development-approach (Projects)
+   ========================================================================== */
+.technology-tools,
+.my-development-journey,
+.development-approach {
+  margin: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 20px;
+  padding: 2rem;
+  background: linear-gradient(120deg, #9670c9 0%, #526779 33%, #263746 66%, #b18be8 100%);
+  background-size: 300%;
+  animation: move 30s linear infinite;
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    position: absolute;
+    border-radius: 20px;
+    z-index: -1;
+  }
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  ul {
+    padding-left: 2rem;
+    list-style: square;
+  }
+}
+
+/* Slides the gradient sideways: powers every animated gradient border and panel */
+@keyframes move {
+  to {
+    background-position: 300%;
+  }
+}
+
+/* Services: From Idea To Launch (process cards) */
+.my-working-process {
+  margin: 4rem 2rem;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* 3-column grid of process steps */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+
+    .cards {
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      border-radius: 10px;
+      transition: all 0.5s ease;
+
+      &:hover {
+        transform: scale(98%);
+      }
+    }
+  }
+}
+
+/* Services: A Practical Approach To Every Project */
+.why-work-with-me {
+  margin: 4rem 2rem;
+  background: var(--card-bg);
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin-top: 2rem;
+    padding-left: 2rem;
+    list-style: square;
+  }
+}
+
+/* Services: Frequently Asked Questions */
+.FAQ {
+  background: var(--section-bg);
+  padding: 2rem;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* 3-column grid of FAQ cards */
+  .FAQ-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+
+    .cards {
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      transition: all 0.5s ease;
+      border-radius: 10px;
+
+      h3 {
+        margin-bottom: 1rem;
+      }
+
+      &:hover {
+        transform: scale(98%);
+      }
+    }
+  }
+}
+
+/* ===============================================================
+    PROJECTS PAGE  
+   ===============================================================*/
+/* Hero Section */
+/* Projects: title banner (plain, no photo) */
+.projects-hero {
+  margin: 8rem 2rem 4rem;
+  animation: slide-down 3s ease-out forwards;
+
+  h1 {
+    font-size: 6rem;
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+}
+
+/* Projects: filter row (All, Websites, E-commerce, Web-application, UI & Design) */
+.categories {
+  margin: 4rem 2rem;
+  max-width: 100%;
+  animation: slide-down 2s ease-out forwards;
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* Filter pills; clicking one filters the gallery */
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2rem 0;
+    background: var(--deep-black);
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+
+    p {
+      background: var(--secondary-btn-bg);
+      padding: 0.2rem 2rem;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      transition: all 0.5s ease;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--secondary-btn-hover-bg);
+        transform: scale(96%);
+      }
+    }
+  }
+}
+
+/* Projects: 2-column grid of project cards */
+.project-gallery {
+  margin: 4rem 0;
+  background: var(--section-bg);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+
+  .cards {
+    border: 1px solid var(--border-color);
+    padding: rem;
+    border-radius: 20px;
+    background: var(--card-bg);
+    transition: all 1s ease;
+
+    /* Project screenshot area */
+    .img {
+      background-position: center;
+      background-size: cover;
+      height: 50vh;
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+    }
+
+    /* Screenshot for each project, same images as Home */
+    .ironforge {
+      background-image: url(images/ironforgefitness\ image.png);
+    }
+
+    .mafia-apparel {
+      background-image: url(images/bluntmafiaapparel\ image.png);
+    }
+
+    .age-calculator {
+      background-image: url(images/agecalculator\ image.png);
+    }
+
+    .blunt-cafe {
+      background-image: url(images/bluntcafe\ image.png);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 2rem;
+
+      div {
+        display: flex;
+        gap: 2rem;
+
+        p {
+          background: var(--card-bg);
+          padding: 0.6rem 2rem;
+          border-radius: 20px;
+          border: 1px solid var(--border-color);
+          text-transform: capitalize;
+          transition: all 0.5s ease;
+
+          &:hover {
+            transform: scale(96%);
+          }
+        }
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+
+    .content button {
+      display: block;
+      margin-left: auto;
+    }
+
+    &:hover {
+      transform: scale(98%);
+    }
+  }
+}
+
+/* ===============================================================
+    CONTACT PAGE  
+   ===============================================================*/
+/* Hero Section */
+/* Contact: title and intro panel */
+.contact-hero,
+.services-hero {
+  margin: 10rem 2rem 4rem;
+
+  h1 {
+    font-size: 8rem;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: slide-down 2s ease-out forwards;
+  }
+
+  /* Intro panel with heading, text and buttons */
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: 20px;
+    animation: slide-down 3s ease-out forwards;
+
+    h2 {
+      font-size: 4rem;
+    }
+
+    .buttons {
+      margin-top: 2rem;
+
+      .secondary-btn {
+        margin-left: 2rem;
+      }
+    }
+  }
+
+  /* Right-align the hero buttons */
+  .wrapper .buttons {
+    display: block;
+    margin-left: auto;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Contact: Let's Start A Conversation (details and social links) */
+.contact-info {
+  margin: 4rem 2rem;
+  padding: 2rem;
+  background: var(--section-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+
+  h2 {
+    text-transform: uppercase;
+    font-size: 4rem;
+  }
+
+  /* Contact details / social links group */
+  .list-box {
+    margin: 2rem;
+
+    ul {
+      padding-left: 2rem;
+      list-style: square;
+
+      li {
+        a {
+          text-decoration: none;
+          color: var(--link-color);
+          transition: all 0.5s ease;
+
+          &:hover {
+            color: var(--link-hover);
+          }
+
+          &:active {
+            color: var(--link-active);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Contact Form */
+.contact-form {
+  margin: 4rem 0;
+  padding: 2rem;
+  background: var(--dark-section-bg);
+
+  h2 {
+    font-size: 4rem;
+    text-transform: uppercase;
+  }
+
+  /* Enquiry form panel */
+  form {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      /* Capitalise names as they are typed */
+      .full-name {
+        text-transform: capitalize;
+      }
+
+      /* Text fields, dropdowns and message box */
+      input,
+      textarea,
+      select {
+        padding: 1rem;
+        border: none;
+        background: var(--input-bg);
+        color: var(--text-primary);
+
+        &:focus {
+          outline: none;
+          border: none;
+          border-bottom: 3px solid var(--border-color);
+          font-size: 1.5rem;
+        }
+      }
+
+      /* Validation message under a field (red) */
+      p {
+        font-size: 1.3rem;
+        color: var(--error-message-color);
+      }
+
+      /* Message footer: error message on the left, character counter on the right */
+      div {
+        display: flex;
+        justify-content: space-between;
+
+        #counter {
+          font-size: 2rem;
+          color: var(--text-primary);
+        }
+      }
+    }
+
+    /* Wider submit button */
+    button {
+      padding: 0.6rem 12rem;
+    }
+  }
+
+  /* Centre the submit button */
+  form button {
+    display: block;
+    margin: auto;
+  }
+}
+
+/* Footer For All Pages */
+footer {
+  margin-top: 8rem;
+  background: var(--footer-bg);
+  backdrop-filter: blur(5px);
+
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+
+    .logo {
+      width: 100%;
+      a {
+        cursor: pointer;
+        text-decoration: none;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        display: flex;
+        justify-content: space-between;
+
+        p {
+          color: var(--logo-color);
+          transition: all 0.5s ease;
+          font-size: 3rem;
+          font-family: var(--font-heading);
+          font-weight: var(--weight-bold);
+
+          &:hover {
+            color: var(--logo-hover);
+          }
+        }
+
+        img {
+          width: 100%;
+          max-width: 75px;
+        }
+      }
+    }
+  }
+
+  .contact-me {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    border-top: 1px dotted var(--border-color);
+
+    p {
+      text-align: start;
+      padding: 0rem 0rem;
+    }
+
+    h3 {
+      text-transform: capitalize;
+    }
+
+    .secondary-btn {
+      margin-left: 2rem;
+    }
+  }
+
+  .contact-me .buttons {
+    display: block;
+    margin-left: auto;
+  }
+
+  .footer-middle {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+    border-top: 1px dotted var(--border-color);
+    border-bottom: 1px dotted var(--border-color);
+
+    .quick-links-wrapper {
+      border-left: 3px double var(--border-color);
+      padding-left: 2rem;
+
+      h3 {
+        margin-bottom: 2rem;
+      }
+
+      ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+
+        li,
+        a {
+          text-decoration: none;
+          color: var(--footer-text);
+          transition: all 0.5s ease;
+          list-style: none;
+
+          &:hover,
+          &:focus {
+            transform: scale(96%);
+            color: var(--footer-hover);
+          }
+        }
+      }
+    }
+
+    .socials {
+      border-left: 3px double var(--border-color);
+      padding-left: 2rem;
+
+      h3 {
+        margin-bottom: 2rem;
+      }
+
+      div {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+
+        a {
+          text-decoration: none;
+          border: 1px solid var(--border-color);
+          border-radius: 5px;
+          padding: 0.5rem;
+          transition: all 0.5s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            background: var(--card-bg);
+            transform: scale(96%);
+          }
+
+          svg {
+            width: 2rem;
+            height: 2rem;
+            transition: all 0.5s ease;
+
+            &:hover {
+              padding: 0.2rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+
+    p {
+      color: var(--text-muted);
+    }
+  }
+}

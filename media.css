@@ -1,0 +1,207 @@
+@media (max-width: 768px) {
+  html {
+    font-size: 50%;
+  }
+
+  header {
+    nav {
+      .menu-toggle {
+        display: none;
+        background: #000;
+        top: 8.6rem;
+        right: 0;
+        height: fit-content;
+        width: 250px;
+        padding: 2rem;
+        position: fixed;
+        align-items: start;
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+        transition: all 0.5s ease;
+        backdrop-filter: blur(5px);
+
+        ul {
+          flex-direction: column;
+        }
+
+        .buttons {
+          button {
+            padding: 0.5rem 1rem;
+          }
+        }
+
+        &:hover {
+          border-color: var(--border-hover);
+        }
+      }
+
+      .toggle-menu {
+        display: block;
+      }
+    }
+  }
+
+  .homepage-hero,
+  .about-hero {
+    height: 50vh;
+    margin-top: 16rem;
+  }
+
+  .projects-hero,
+  .services-hero,
+  .contact-hero {
+    margin-top: 16rem;
+  }
+
+  .introduction,
+  .featured-projects {
+    .introduction-grid,
+    .featured-projects-grid {
+      grid-template-columns: repeat(1, 1fr);
+
+      .box {
+        .img {
+          grid-row: 1;
+        }
+      }
+
+      .card {
+        grid-row: 2;
+      }
+    }
+  }
+
+  .project-gallery {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .main-services {
+    .cards {
+      flex-direction: column;
+
+      .box {
+        width: 100%;
+        height: 37.5vh;
+
+        .img {
+          height: 37vh;
+        }
+      }
+
+      .text-content {
+        ul {
+          margin-bottom: 6rem;
+        }
+      }
+    }
+
+    .cards-flip {
+      flex-direction: column;
+
+      .sticker2 {
+        left: auto;
+        right: 2rem;
+      }
+    }
+  }
+
+  .featured-projects {
+    .featured-projects-grid {
+      .cards {
+        .img {
+          height: 37.5vh;
+        }
+      }
+    }
+  }
+
+  .project-gallery {
+    .cards {
+      .img {
+        height: 37.5vh;
+      }
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 0.2;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 37.5%;
+  }
+
+  header {
+    nav {
+      .menu-toggle {
+        top: 10.6rem;
+      }
+    }
+  }
+
+  .homepage-hero,
+  .about-hero {
+    &::before {
+      background-position: right;
+    }
+  }
+
+  .introduction {
+    .introduction-grid {
+      .box {
+        height: 25.5vh;
+
+        .img {
+          height: 25vh;
+        }
+      }
+    }
+  }
+
+  .featured-projects {
+    .featured-projects-grid,
+    .project-gallery {
+      .cards {
+        .img {
+          height: 25vh;
+        }
+      }
+    }
+  }
+
+  .main-services {
+    .cards {
+      .box {
+        height: 25.5vh;
+
+        .img {
+          height: 25vh;
+        }
+      }
+    }
+  }
+
+  .my-working-process,
+  .FAQ {
+    .grid,
+    .FAQ-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .project-gallery {
+    .cards {
+      .img {
+        height: 25vh;
+      }
+    }
+  }
+}
