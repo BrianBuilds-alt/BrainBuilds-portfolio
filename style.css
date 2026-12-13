@@ -952,7 +952,7 @@ body.active header nav .menu-toggle {
       }
 
       .web-redesign {
-        background-image: url(images/Neon\ Pixel\ Warp\ Burst.png);
+        background-image: url(images/website\ redesign.png);
       }
 
       .responsive-web {
@@ -1449,6 +1449,13 @@ body.active header nav .menu-toggle {
       padding: 0.6rem 12rem;
     }
   }
+
+  #form-status {
+    margin-top: 1rem;
+    margin-left: auto;
+    font-size: 1.4rem;
+    font-weight: 500;
+  } 
 
   /* Centre the submit button */
   form button {
