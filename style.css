@@ -59,9 +59,9 @@
   --footer-hover: #00cec9;
 
   /* Links */
-  --link-color: #0756b8;
-  --link-hover: #0878f9;
-  --link-active: #043b82;
+  --link-color: #00cc66;
+  --link-hover: #00a852;
+  --link-active: #008f46;
 
   /* Logo */
   --logo-color: #0877d1;
@@ -1353,6 +1353,10 @@ body.active header nav .menu-toggle {
   /* Contact details / social links group */
   .list-box {
     margin: 2rem;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 3px double var(--border-color);
 
     ul {
       padding-left: 2rem;
@@ -1363,6 +1367,8 @@ body.active header nav .menu-toggle {
           text-decoration: none;
           color: var(--link-color);
           transition: all 0.5s ease;
+          text-transform: uppercase;
+          font-size: 1.5rem;
 
           &:hover {
             color: var(--link-hover);
@@ -1373,6 +1379,8 @@ body.active header nav .menu-toggle {
           }
         }
       }
+
+      
     }
   }
 }
