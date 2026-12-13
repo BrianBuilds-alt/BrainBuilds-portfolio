@@ -177,31 +177,47 @@
           Share a few details about what you're looking for, and I'll get back to you as soon as
           possible.
         </p>
+
         <form
-          action="mailto:tshwarelo.brian.dev@gmail.com"
-          enctype="text/plain"
-          method="post"
+          action="https://api.web3forms.com/submit"
+          method="POST"
           name="contact-form"
-          onsubmit="validateForm(event)"
+          id="contact-form"
+          novalidate
         >
-          <label for="fullName"
-            >Full Name<input
+          <input type="hidden" name="access_key" value="9b1ae130-cb21-42ad-a77f-c6a9733acf32" />
+
+          <input type="hidden" name="subject" value="New Portfolio Contact Form Submission" />
+
+          <label for="fullName">
+            Full Name
+            <input
               type="text"
+              id="fullName"
               name="FullName"
               placeholder="Enter your full name"
               class="full-name"
+              required
             />
             <p class="errorMessage"></p>
           </label>
 
-          <label for="email"
-            >Email <input type="email" name="email" placeholder="Enter your email address" />
+          <label for="email">
+            Email
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            />
             <p class="errorMessage"></p>
           </label>
-          <label for="disscussion"
-            >What would you like to discuss?
-            <select name="disscussion" id="disscussion" onchange="disscussion()">
-              <option value="">Select disscussion</option>
+
+          <label for="disscussion">
+            What would you like to discuss?
+            <select name="disscussion" id="disscussion" required>
+              <option value="">Select discussion</option>
               <option value="Website-Development">Website Development</option>
               <option value="Website-Redesign">Website Redesign</option>
               <option value="E-commerce-Website">E-commerce Website</option>
@@ -210,12 +226,13 @@
               <option value="General-Enquiry">General Enquiry</option>
               <option value="Other">Other</option>
             </select>
-            <p class="errorMessage"></p
-          ></label>
-          <label for="estimatedBuget"
-            >Select your estimated buget
-            <select name="estimatedBuget" id="estimatedBuget" onchange="estimatedBuget()">
-              <option value="">Select estimated buget</option>
+            <p class="errorMessage"></p>
+          </label>
+
+          <label for="estimatedBuget">
+            Select your estimated budget
+            <select name="estimatedBuget" id="estimatedBuget" required>
+              <option value="">Select estimated budget</option>
               <option value="Not-decided-yet">Not decided yet</option>
               <option value="Under-R1,000">Under R1,000</option>
               <option value="R1,000-R3,000">R1,000 – R3,000</option>
@@ -224,21 +241,27 @@
             </select>
             <p class="errorMessage"></p>
           </label>
-          <label for="message"
-            >Message
+
+          <label for="message">
+            Message
             <textarea
               name="message"
               id="message"
               rows="6"
               placeholder="Tell me a little about your project..."
               maxlength="500"
+              required
             ></textarea>
+
             <div>
               <p class="errorMessage"></p>
               <p id="counter">0 / 500</p>
             </div>
           </label>
-          <button class="secondary-btn" type="submit">Submit</button>
+
+          <button class="secondary-btn" type="submit" id="submit-btn">Submit</button>
+
+          <p id="form-status" aria-live="polite"></p>
         </form>
       </section>
     </main>
@@ -280,7 +303,7 @@
         <div class="socials">
           <h3>Connect With Me</h3>
           <div>
-            <a href="https://www.facebook.com/" target="_blank"
+            <a href="https://www.facebook.com/profile.php?id=61591353393774" target="_blank"
               ><svg
                 fill="#0866FF"
                 role="img"
@@ -293,7 +316,7 @@
                 />
               </svg>
             </a>
-            <a href="https://www.tiktok.com/" target="_blank">
+            <a href="https://www.tiktok.com/@brianbuils_alt" target="_blank">
               <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
                 <symbol
                   xmlns="http://www.w3.org/2000/svg"
